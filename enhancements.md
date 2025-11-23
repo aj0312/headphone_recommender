@@ -1,0 +1,4 @@
+- backend DB
+- login and auth
+- Purchase button with redirection to amazon link of the recommended product
+- test cases

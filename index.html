@@ -335,7 +335,11 @@
         <div class="header">
             <h1>🎧 Smart Headphone Recommender</h1>
             <p>Find your perfect headphones based on your preferences</p>
+            <div id="methodBadge" style="margin-top: 15px; padding: 8px 16px; background: rgba(255,255,255,0.2); border-radius: 20px; display: inline-block; font-size: 0.9rem;">
+                Loading...
+            </div>
         </div>
+
 
         <div class="card">
             <div id="errorMessage" class="error-message"></div>
@@ -414,7 +418,7 @@
                 <div class="spinner"></div>
                 <p style="color: var(--color-text-secondary);">Analyzing your preferences...</p>
             </div>
-
+            <br />
             <div class="result-section" id="resultSection">
                 <div class="product-card" id="productCard"></div>
                 <button type="button" class="btn-secondary" id="resetBtn">
@@ -424,7 +428,7 @@
         </div>
     </div>
 
-    <script>
+        <script>
         const form = document.getElementById('preferenceForm');
         const submitBtn = document.getElementById('submitBtn');
         const loadingSpinner = document.getElementById('loadingSpinner');
@@ -432,6 +436,24 @@
         const productCard = document.getElementById('productCard');
         const resetBtn = document.getElementById('resetBtn');
         const errorMessage = document.getElementById('errorMessage');
+        const methodBadge = document.getElementById('methodBadge');
+
+        // Fetch and display current recommendation method
+        async function loadConfig() {
+            try {
+                const response = await fetch('/api/config');
+                const config = await response.json();
+                methodBadge.textContent = config.aiEnabled ? 
+                    '🤖 AI-Powered Mode' : 
+                    '📐 Rule-Based Mode';
+            } catch (error) {
+                methodBadge.textContent = '📐 Rule-Based Mode';
+            }
+        }
+
+        // Load config on page load
+        loadConfig();
+
 
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
@@ -482,27 +504,37 @@
         });
 
         function displayResult(data) {
-            const { product, matchScore } = data;
+            const { product, matchScore, method, reasoning, fallbackReason } = data;
             
             const featuresHTML = product.features
                 .map(feature => `<li>${feature}</li>`)
                 .join('');
 
+            const methodBadgeColor = method === 'ai-powered' ? '#10b981' : '#3b82f6';
+            const methodIcon = method === 'ai-powered' ? '🤖' : '📐';
+            const methodText = method === 'ai-powered' ? 'AI-Powered' : 'Rule-Based';
+
             productCard.innerHTML = `
                 <h2 class="product-name">${product.name}</h2>
                 <div class="product-price">$${product.price}</div>
                 <p class="product-description">${product.description}</p>
+                ${reasoning ? `<p style="font-style: italic; margin-bottom: 15px; opacity: 0.9;">💡 ${reasoning}</p>` : ''}
                 <ul class="feature-list">
                     ${featuresHTML}
                 </ul>
                 <div class="confidence-badge">
                     ${matchScore}% Match for Your Preferences
                 </div>
+                <div style="margin-top: 10px; padding: 6px 12px; background: ${methodBadgeColor}; border-radius: 15px; display: inline-block; font-size: 0.85rem;">
+                    ${methodIcon} ${methodText} Recommendation
+                </div>
+                ${fallbackReason ? `<div style="margin-top: 10px; padding: 6px 12px; background: rgba(255,255,255,0.2); border-radius: 15px; display: inline-block; font-size: 0.85rem;">⚠️ ${fallbackReason}</div>` : ''}
             `;
 
             loadingSpinner.classList.remove('active');
             resultSection.classList.add('active');
         }
+
 
         resetBtn.addEventListener('click', () => {
             form.reset();

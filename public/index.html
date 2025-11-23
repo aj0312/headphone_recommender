@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Headphone Recommender</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎧 Smart Headphone Recommender</h1>
+            <p>Find your perfect headphones based on your preferences</p>
+            <div id="methodBadge" class="method-badge">Loading...</div>
+        </div>
+
+        <form id="preferenceForm" class="preference-form">
+            <div class="form-group">
+                <label for="budget">Budget Range</label>
+                <select id="budget" name="budget" required>
+                    <option value="">Select your budget</option>
+                    <option value="budget">Budget ($50-$100)</option>
+                    <option value="mid-range">Mid-Range ($100-$250)</option>
+                    <option value="premium">Premium ($250-$450)</option>
+                    <option value="luxury">Luxury ($450+)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="useCase">Primary Use Case</label>
+                <select id="useCase" name="useCase" required>
+                    <option value="">Select your primary use</option>
+                    <option value="music">Music Listening</option>
+                    <option value="gaming">Gaming</option>
+                    <option value="work">Work & Calls</option>
+                    <option value="sports">Sports & Fitness</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="style">Headphone Style</label>
+                <select id="style" name="style" required>
+                    <option value="">Select your preferred style</option>
+                    <option value="over-ear">Over-Ear (Full Size)</option>
+                    <option value="on-ear">On-Ear (Compact)</option>
+                    <option value="in-ear">In-Ear (Wired Earbuds)</option>
+                    <option value="true-wireless">True Wireless (Earbuds)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="noiseCancellation">Noise Cancellation</label>
+                <select id="noiseCancellation" name="noiseCancellation" required>
+                    <option value="">How important is noise cancellation?</option>
+                    <option value="essential">Essential (Must Have)</option>
+                    <option value="nice-to-have">Nice to Have</option>
+                    <option value="not-needed">Not Needed</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="connectivity">Connectivity</label>
+                <select id="connectivity" name="connectivity" required>
+                    <option value="">Select connectivity preference</option>
+                    <option value="wireless">Wireless Only</option>
+                    <option value="wired">Wired Only</option>
+                    <option value="both">Both (Wired + Wireless)</option>
+                </select>
+            </div>
+
+            <button type="submit" id="submitBtn" class="submit-btn">
+                Get Recommendation
+            </button>
+        </form>
+
+        <div id="loadingSpinner" class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Finding your perfect headphones...</p>
+        </div>
+
+        <div id="errorMessage" class="error-message"></div>
+
+        <div id="resultSection" class="result-section">
+            <div id="productCard" class="product-card"></div>
+            <button id="resetBtn" class="reset-btn">Search Again</button>
+        </div>
+    </div>
+
+    <!-- JavaScript files -->
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+The headphones recommendation logic works on the basis of score based on following factors
+- Each selection field in the form is assigned with weightage
+- Each product from DB/JSON gets score based on the value of its fields, if it matches the user preference.
+- then cumulative score is calculated for each product
+- products are sorted in descending order(product with highest score on top) based on their cumulative scores
+- first product on the list is returned from the getRecommendation function and displayed to the user
