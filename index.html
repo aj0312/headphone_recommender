@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Headphone Recommender</title>
+    <style>
+        :root {
+            --color-primary: #2563eb;
+            --color-primary-hover: #1d4ed8;
+            --color-surface: #ffffff;
+            --color-background: #f8fafc;
+            --color-text: #1e293b;
+            --color-text-secondary: #64748b;
+            --color-border: #e2e8f0;
+            --color-success: #10b981;
+            --color-error: #ef4444;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        .card {
+            background: var(--color-surface);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 20px;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        .form-group {
+            margin-bottom: 28px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: var(--color-text);
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--color-border);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: var(--color-surface);
+            color: var(--color-text);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        select.form-control {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231e293b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 16px;
+            padding-right: 40px;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            padding: 10px 18px;
+            border: 2px solid var(--color-border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--color-surface);
+        }
+
+        .radio-label:hover {
+            border-color: var(--color-primary);
+            background: rgba(37, 99, 235, 0.05);
+        }
+
+        .radio-label input[type="radio"] {
+            margin-right: 8px;
+            cursor: pointer;
+        }
+
+        .radio-label input[type="radio"]:checked + span {
+            color: var(--color-primary);
+            font-weight: 600;
+        }
+
+        .radio-label:has(input:checked) {
+            border-color: var(--color-primary);
+            background: rgba(37, 99, 235, 0.1);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px 24px;
+            background: var(--color-primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn:hover:not(:disabled) {
+            background: var(--color-primary-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .loading-spinner.active {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid rgba(37, 99, 235, 0.1);
+            border-left-color: var(--color-primary);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        .result-section {
+            display: none;
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        .result-section.active {
+            display: block;
+        }
+
+        .product-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .product-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            opacity: 0.95;
+        }
+
+        .product-description {
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            padding: 8px 0;
+            padding-left: 28px;
+            position: relative;
+        }
+
+        .feature-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            color: #10b981;
+            font-size: 1.2rem;
+        }
+
+        .confidence-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        .btn-secondary {
+            width: 100%;
+            padding: 12px 24px;
+            background: white;
+            color: var(--color-primary);
+            border: 2px solid var(--color-primary);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-primary);
+            color: white;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .card {
+                padding: 24px;
+            }
+
+            .radio-group {
+                flex-direction: column;
+            }
+
+            .radio-label {
+                width: 100%;
+            }
+        }
+
+        .error-message {
+            background: #fee;
+            color: var(--color-error);
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .error-message.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎧 Smart Headphone Recommender</h1>
+            <p>Find your perfect headphones based on your preferences</p>
+        </div>
+
+        <div class="card">
+            <div id="errorMessage" class="error-message"></div>
+
+            <form id="preferenceForm">
+                <div class="form-group">
+                    <label class="form-label" for="budget">Budget Range</label>
+                    <select id="budget" name="budget" class="form-control" required>
+                        <option value="">Select your budget</option>
+                        <option value="budget">Budget ($0 - $100)</option>
+                        <option value="mid-range">Mid-Range ($100 - $250)</option>
+                        <option value="premium">Premium ($250 - $500)</option>
+                        <option value="luxury">Luxury ($500+)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Primary Use Case</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="useCase" value="music" required>
+                            <span>Music Listening</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="useCase" value="gaming" required>
+                            <span>Gaming</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="useCase" value="work" required>
+                            <span>Work/Calls</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="useCase" value="sports" required>
+                            <span>Sports/Fitness</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="style">Style Preference</label>
+                    <select id="style" name="style" class="form-control" required>
+                        <option value="">Select style</option>
+                        <option value="over-ear">Over-Ear</option>
+                        <option value="on-ear">On-Ear</option>
+                        <option value="in-ear">In-Ear (Earbuds)</option>
+                        <option value="true-wireless">True Wireless</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="noiseCancellation">Noise Cancellation</label>
+                    <select id="noiseCancellation" name="noiseCancellation" class="form-control" required>
+                        <option value="">Select preference</option>
+                        <option value="essential">Essential - Must Have</option>
+                        <option value="nice-to-have">Nice to Have</option>
+                        <option value="not-needed">Not Needed</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="connectivity">Connectivity</label>
+                    <select id="connectivity" name="connectivity" class="form-control" required>
+                        <option value="">Select preference</option>
+                        <option value="wireless">Wireless Only</option>
+                        <option value="wired">Wired Only</option>
+                        <option value="both">Both Wireless & Wired</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn" id="submitBtn">
+                    Get Recommendation
+                </button>
+            </form>
+
+            <div class="loading-spinner" id="loadingSpinner">
+                <div class="spinner"></div>
+                <p style="color: var(--color-text-secondary);">Analyzing your preferences...</p>
+            </div>
+
+            <div class="result-section" id="resultSection">
+                <div class="product-card" id="productCard"></div>
+                <button type="button" class="btn-secondary" id="resetBtn">
+                    Try Another Recommendation
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('preferenceForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+        const resultSection = document.getElementById('resultSection');
+        const productCard = document.getElementById('productCard');
+        const resetBtn = document.getElementById('resetBtn');
+        const errorMessage = document.getElementById('errorMessage');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Hide error message
+            errorMessage.classList.remove('active');
+            
+            // Get form data
+            const formData = new FormData(form);
+            const preferences = {
+                budget: formData.get('budget'),
+                useCase: formData.get('useCase'),
+                style: formData.get('style'),
+                noiseCancellation: formData.get('noiseCancellation'),
+                connectivity: formData.get('connectivity')
+            };
+
+            // Show loading spinner
+            form.style.display = 'none';
+            loadingSpinner.classList.add('active');
+            submitBtn.disabled = true;
+
+            try {
+                const response = await fetch('/api/recommend', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(preferences)
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || 'Failed to get recommendation');
+                }
+
+                // Display result
+                displayResult(data);
+            } catch (error) {
+                console.error('Error:', error);
+                errorMessage.textContent = error.message || 'Something went wrong. Please try again.';
+                errorMessage.classList.add('active');
+                form.style.display = 'block';
+                loadingSpinner.classList.remove('active');
+                submitBtn.disabled = false;
+            }
+        });
+
+        function displayResult(data) {
+            const { product, matchScore } = data;
+            
+            const featuresHTML = product.features
+                .map(feature => `<li>${feature}</li>`)
+                .join('');
+
+            productCard.innerHTML = `
+                <h2 class="product-name">${product.name}</h2>
+                <div class="product-price">$${product.price}</div>
+                <p class="product-description">${product.description}</p>
+                <ul class="feature-list">
+                    ${featuresHTML}
+                </ul>
+                <div class="confidence-badge">
+                    ${matchScore}% Match for Your Preferences
+                </div>
+            `;
+
+            loadingSpinner.classList.remove('active');
+            resultSection.classList.add('active');
+        }
+
+        resetBtn.addEventListener('click', () => {
+            form.reset();
+            form.style.display = 'block';
+            resultSection.classList.remove('active');
+            submitBtn.disabled = false;
+            errorMessage.classList.remove('active');
+        });
+    </script>
+</body>
+</html>

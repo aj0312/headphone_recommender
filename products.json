@@ -1,0 +1,362 @@
+[
+  {
+    "id": 1,
+    "name": "Sony WH-1000XM5",
+    "price": 399,
+    "priceRange": "premium",
+    "description": "Industry-leading noise cancellation with premium sound quality. Perfect for travelers and audiophiles who demand the best.",
+    "useCases": ["music", "work"],
+    "style": "over-ear",
+    "noiseCancellation": true,
+    "connectivity": "both",
+    "features": [
+      "30-hour battery life",
+      "Industry-leading noise cancellation",
+      "Premium audio quality with LDAC",
+      "Multi-device connectivity",
+      "Comfortable for all-day wear"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Apple AirPods Pro (2nd Gen)",
+    "price": 249,
+    "priceRange": "mid-range",
+    "description": "Seamless Apple ecosystem integration with excellent ANC. Ideal for iPhone users seeking convenience and quality.",
+    "useCases": ["music", "work", "sports"],
+    "style": "true-wireless",
+    "noiseCancellation": true,
+    "connectivity": "wireless",
+    "features": [
+      "Adaptive noise cancellation",
+      "Spatial audio support",
+      "IPX4 water resistance",
+      "6 hours playback (24 with case)",
+      "Seamless Apple device switching"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "HyperX Cloud II",
+    "price": 99,
+    "priceRange": "budget",
+    "description": "Gaming-focused headset with virtual 7.1 surround sound. Best value for competitive gamers.",
+    "useCases": ["gaming"],
+    "style": "over-ear",
+    "noiseCancellation": false,
+    "connectivity": "wired",
+    "features": [
+      "Virtual 7.1 surround sound",
+      "Detachable noise-cancelling microphone",
+      "Memory foam ear cushions",
+      "Durable aluminum frame",
+      "Compatible with PC, PS5, Xbox"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Bose QuietComfort 45",
+    "price": 329,
+    "priceRange": "premium",
+    "description": "Legendary comfort with world-class noise cancellation. Perfect for long work sessions and travel.",
+    "useCases": ["music", "work"],
+    "style": "over-ear",
+    "noiseCancellation": true,
+    "connectivity": "both",
+    "features": [
+      "24-hour battery life",
+      "World-class noise cancellation",
+      "Ultra-comfortable design",
+      "Clear call quality",
+      "Quick charge: 15 min = 3 hours"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Jabra Elite 85t",
+    "price": 179,
+    "priceRange": "mid-range",
+    "description": "Premium true wireless earbuds with adjustable ANC. Great for work calls and music on the go.",
+    "useCases": ["work", "music"],
+    "style": "true-wireless",
+    "noiseCancellation": true,
+    "connectivity": "wireless",
+    "features": [
+      "Adjustable active noise cancellation",
+      "6 microphone technology for calls",
+      "5.5 hours battery (25 with case)",
+      "IPX4 water resistance",
+      "Comfortable secure fit"
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Sennheiser HD 560S",
+    "price": 199,
+    "priceRange": "mid-range",
+    "description": "Open-back audiophile headphones with natural sound. Perfect for critical music listening at home.",
+    "useCases": ["music"],
+    "style": "over-ear",
+    "noiseCancellation": false,
+    "connectivity": "wired",
+    "features": [
+      "Natural, reference-quality sound",
+      "Open-back design for spacious soundstage",
+      "Exceptional comfort for long sessions",
+      "Detachable cable",
+      "German engineering quality"
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Beats Fit Pro",
+    "price": 199,
+    "priceRange": "mid-range",
+    "description": "Secure-fit wireless earbuds designed for active lifestyles. Perfect for workouts and running.",
+    "useCases": ["sports", "music"],
+    "style": "true-wireless",
+    "noiseCancellation": true,
+    "connectivity": "wireless",
+    "features": [
+      "Secure wingtip design",
+      "Active noise cancellation",
+      "IPX4 sweat & water resistance",
+      "6 hours battery (24 with case)",
+      "Spatial audio with dynamic head tracking"
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Audio-Technica ATH-M50x",
+    "price": 149,
+    "priceRange": "mid-range",
+    "description": "Professional studio monitor headphones. Trusted by audio engineers and music producers worldwide.",
+    "useCases": ["music", "work"],
+    "style": "over-ear",
+    "noiseCancellation": false,
+    "connectivity": "wired",
+    "features": [
+      "Professional-grade audio quality",
+      "Excellent sound isolation",
+      "Swivel earcups for one-ear monitoring",
+      "Detachable cables (3 included)",
+      "Collapsible design for portability"
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Anker Soundcore Q30",
+    "price": 79,
+    "priceRange": "budget",
+    "description": "Budget-friendly ANC headphones with impressive battery life. Best value for everyday use.",
+    "useCases": ["music", "work"],
+    "style": "over-ear",
+    "noiseCancellation": true,
+    "connectivity": "both",
+    "features": [
+      "Active noise cancellation",
+      "40-hour playtime (ANC on)",
+      "Custom EQ via app",
+      "Comfortable memory foam",
+      "Multi-device connectivity"
+    ]
+  },
+  {
+    "id": 10,
+    "name": "SteelSeries Arctis Nova Pro",
+    "price": 349,
+    "priceRange": "premium",
+    "description": "Premium gaming headset with Hi-Res audio and active noise cancellation. For serious gamers.",
+    "useCases": ["gaming", "music"],
+    "style": "over-ear",
+    "noiseCancellation": true,
+    "connectivity": "both",
+    "features": [
+      "Hi-Res certified audio",
+      "Active noise cancellation",
+      "360° Spatial Audio",
+      "Premium comfort with adjustable headband",
+      "GameDAC with OLED display"
+    ]
+  },
+  {
+    "id": 11,
+    "name": "JBL Tune 510BT",
+    "price": 49,
+    "priceRange": "budget",
+    "description": "Affordable wireless on-ear headphones with JBL Pure Bass sound. Great entry-level option.",
+    "useCases": ["music"],
+    "style": "on-ear",
+    "noiseCancellation": false,
+    "connectivity": "wireless",
+    "features": [
+      "JBL Pure Bass sound",
+      "40-hour battery life",
+      "Lightweight and foldable",
+      "Multi-device connectivity",
+      "Voice assistant compatible"
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Samsung Galaxy Buds2 Pro",
+    "price": 229,
+    "priceRange": "mid-range",
+    "description": "Premium earbuds with intelligent ANC. Perfect for Samsung Galaxy users.",
+    "useCases": ["music", "work", "sports"],
+    "style": "true-wireless",
+    "noiseCancellation": true,
+    "connectivity": "wireless",
+    "features": [
+      "Intelligent active noise cancellation",
+      "360 audio with direct multi-channel",
+      "IPX7 water resistance",
+      "8 hours battery (29 with case)",
+      "Ambient sound mode"
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Razer BlackShark V2",
+    "price": 99,
+    "priceRange": "budget",
+    "description": "Esports gaming headset with THX Spatial Audio. Competitive gaming on a budget.",
+    "useCases": ["gaming"],
+    "style": "over-ear",
+    "noiseCancellation": false,
+    "connectivity": "wired",
+    "features": [
+      "THX Spatial Audio",
+      "50mm Triforce titanium drivers",
+      "Detachable HyperClear cardioid mic",
+      "Memory foam cushions",
+      "Lightweight 262g design"
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Shure SE215",
+    "price": 99,
+    "priceRange": "budget",
+    "description": "Professional in-ear monitors with sound-isolating design. Studio-quality audio for musicians.",
+    "useCases": ["music"],
+    "style": "in-ear",
+    "noiseCancellation": false,
+    "connectivity": "wired",
+    "features": [
+      "Professional sound quality",
+      "Sound-isolating design (37 dB)",
+      "Over-ear wearing style",
+      "Detachable cable",
+      "Comfortable for hours"
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Focal Bathys",
+    "price": 799,
+    "priceRange": "luxury",
+    "description": "French audiophile luxury with ANC. Ultimate sound quality for discerning listeners.",
+    "useCases": ["music"],
+    "style": "over-ear",
+    "noiseCancellation": true,
+    "connectivity": "both",
+    "features": [
+      "Audiophile-grade sound quality",
+      "Hi-Res audio certified",
+      "Premium aluminum construction",
+      "30-hour battery life",
+      "USB DAC mode for lossless playback"
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Jaybird Vista 2",
+    "price": 199,
+    "priceRange": "mid-range",
+    "description": "Ultra-rugged sports earbuds with military-grade durability. For extreme athletes.",
+    "useCases": ["sports"],
+    "style": "true-wireless",
+    "noiseCancellation": true,
+    "connectivity": "wireless",
+    "features": [
+      "MIL-STD-810G durability",
+      "Active noise cancellation",
+      "IP68 waterproof rating",
+      "8 hours battery (24 with case)",
+      "Secure fit for any activity"
+    ]
+  },
+  {
+    "id": 17,
+    "name": "Beyerdynamic DT 770 PRO",
+    "price": 159,
+    "priceRange": "mid-range",
+    "description": "Studio reference headphones with closed-back design. Professional monitoring choice.",
+    "useCases": ["music", "work"],
+    "style": "over-ear",
+    "noiseCancellation": false,
+    "connectivity": "wired",
+    "features": [
+      "Studio reference sound",
+      "Excellent passive isolation",
+      "Replaceable parts",
+      "Velour ear pads",
+      "German-engineered precision"
+    ]
+  },
+  {
+    "id": 18,
+    "name": "Logitech G Pro X",
+    "price": 129,
+    "priceRange": "mid-range",
+    "description": "Pro-grade gaming headset used by esports athletes. Tournament-ready performance.",
+    "useCases": ["gaming"],
+    "style": "over-ear",
+    "noiseCancellation": false,
+    "connectivity": "wired",
+    "features": [
+      "Blue VO!CE microphone technology",
+      "PRO-G 50mm drivers",
+      "Memory foam leatherette pads",
+      "DTS Headphone:X 2.0",
+      "Used by esports professionals"
+    ]
+  },
+  {
+    "id": 19,
+    "name": "1MORE ComfoBuds Pro",
+    "price": 79,
+    "priceRange": "budget",
+    "description": "Budget ANC earbuds with impressive sound quality. Best affordable true wireless option.",
+    "useCases": ["music", "work"],
+    "style": "true-wireless",
+    "noiseCancellation": true,
+    "connectivity": "wireless",
+    "features": [
+      "Active noise cancellation",
+      "Hi-Res audio certified",
+      "6 hours battery (28 with case)",
+      "12 EQ presets via app",
+      "IPX4 water resistance"
+    ]
+  },
+  {
+    "id": 20,
+    "name": "Master & Dynamic MW75",
+    "price": 599,
+    "priceRange": "luxury",
+    "description": "Luxury wireless headphones with premium materials. Craftsmanship meets technology.",
+    "useCases": ["music", "work"],
+    "style": "over-ear",
+    "noiseCancellation": true,
+    "connectivity": "both",
+    "features": [
+      "Premium leather and metal construction",
+      "Exceptional noise cancellation",
+      "32-hour battery life",
+      "Audiophile sound quality",
+      "Handcrafted in the USA"
+    ]
+  }
+]
